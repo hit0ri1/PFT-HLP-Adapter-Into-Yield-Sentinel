@@ -1,0 +1,313 @@
+────────────────────────────────────────────────────────────────────────────
+  PREFLIGHT CONNECTIVITY CHECK
+────────────────────────────────────────────────────────────────────────────
+  ✓  Pendle API — USD AI sUSDai (Arbitrum)                 HTTP 200  OK
+  ✓  Pendle API — reUSD Jun-2026 (Ethereum)                HTTP 200  OK
+  ✓  Morpho API — Steakhouse Reservoir USDC                HTTP 200  OK
+  ✓  Hyperliquid API — HLP vault                           HTTP 200  OK
+────────────────────────────────────────────────────────────────────────────
+  All endpoints reachable — starting sentinel.
+
+2026-03-24T13:13:16Z [INFO    ] pf.sentinel.pendle - [Pendle:USD.AI] Live OK — lp=8.03% fixed=7.00% underlying=5.82% pendle=1.94% amm_liq=$20602K tvl_est=$50580K
+2026-03-24T13:13:16Z [INFO    ] pf.sentinel.pendle - [Pendle:USD.AI] myApy=8.03% fixed=7.00% prem=+1.02% pendle=1.94% underlying=5.82% amm_liq=$20602K dtm=204.6d  api_updated=2026-03-24T10:12
+2026-03-24T13:13:26Z [INFO    ] pf.sentinel.pendle - [Pendle:re.xyz] Live OK — lp=11.47% fixed=8.24% underlying=6.26% pendle=4.65% amm_liq=$8949K tvl_est=$76578K
+2026-03-24T13:13:26Z [INFO    ] pf.sentinel.pendle - [Pendle:re.xyz] myApy=11.47% fixed=8.24% prem=+3.23% pendle=4.65% underlying=6.26% amm_liq=$8949K dtm=92.6d  api_updated=2026-03-24T10:12
+2026-03-24T13:13:31Z [INFO    ] pf.sentinel.pendle - [Morpho:Steakhouse Financial] Live OK — netApy=5.76% baseApy=3.29% TVL=$106M rewards=DAM 2.27%, MORPHO 0.84%
+2026-03-24T13:13:31Z [INFO    ] pf.sentinel.pendle - [Morpho:Steakhouse Financial] netApy=5.76% baseApy=3.29% rewards=[DAM 2.27%, MORPHO 0.84%] TVL=$106M
+2026-03-24T13:13:37Z [INFO    ] pf.sentinel.pendle - [HLP] Live OK — apr=1.5597% tvl=$441M pnl_24h=$11357 pnl_7d=$163837 pnl_30d=$422386
+2026-03-24T13:13:37Z [INFO    ] pf.sentinel.pendle - [HLP] apr=1.5597% tvl=$441M pnl_24h=$11357 pnl_7d=$163837 pnl_30d=$422386
+
+============================================================================
+  POST FIAT YIELD SENTINEL — UNIFIED REPORT (Pendle + Morpho + HLP)
+  LIVE DATA FROM API
+============================================================================
+  Produced    : 2026-03-24T10:13:37.449895+00:00
+  Overall     : WARNING
+  Positions   : 4
+  Alerts fired: 1
+  Total pos.  : $19,908
+
+  ────────────────────────────────────────────────────────────────────────
+  [PENDLE] USD AI sUSDai Oct-2026
+  Protocol: USD.AI  |  Chain: 42161  |  Pos: $13,900
+
+  Pool APY:  8.03%  |  Fixed APY: 7.00%  |  Premium: +1.02pp
+  ├─ Underlying (×0.86 SY):  5.02%
+  ├─ PT yield   (×0.14 PT):  0.96%
+  ├─ PENDLE (spot):         1.94%
+  └─ Swap fee:              0.10%
+  TVL est. $50,579,692  AMM liq $20,602,333
+  Maturity: 2026-10-15  (204.6d)
+
+  !! ALERTS: PENDLE_EMISSION_DRIFT
+     [WARNING] PENDLE_EMISSION_DRIFT
+     PENDLE emissions 49.3% below baseline (3.83%). Current: 1.9413%. Monitor LP APY vs Fixed APY — if LP < Fixed, initiate exit.
+
+  ────────────────────────────────────────────────────────────────────────
+  [PENDLE] re.xyz reUSD Jun-2026
+  Protocol: re.xyz  |  Chain: 1  |  Pos: $2,005
+
+  My APY (est.):  8.58%  |  Fixed APY: 8.24%  |  Premium: +0.34pp
+  ├─ Underlying (×0.83 SY):  5.19%
+  ├─ PT yield   (×0.17 PT):  1.40%
+  ├─ PENDLE (spot):         4.65%
+  └─ Swap fee:              0.23%
+  LP APY: 11.47%  (spot PENDLE 4.65% vs trailing est 1.76%)
+  TVL est. $76,578,232  AMM liq $8,948,990
+  Maturity: 2026-06-25  (92.6d)
+
+  ✓  No alerts — HOLD
+
+  ────────────────────────────────────────────────────────────────────────
+  [MORPHO] Steakhouse Reservoir USDC
+  Protocol: Steakhouse Financial  |  Chain: 1  |  Pos: $2,000
+
+  netApy 5.76%  baseApy 3.29%  Rewards [DAM 2.27%  MORPHO 0.84%]
+  TVL $105,964,845  7d-avg 3.08%  30d-avg 3.08%
+  No maturity (open-ended vault)
+
+  ✓  No alerts — HOLD
+
+  ────────────────────────────────────────────────────────────────────────
+  [HLP] Hyperliquidity Provider (HLP)
+  Protocol: Hyperliquid  |  Chain: None  |  Pos: $2,003
+
+  APR: 1.5597%
+  ├─ PnL  24h : $     11,356.82
+  ├─ PnL   7d : $    163,837.09
+  ├─ PnL  30d : $    422,385.81
+  └─ PnL  all : $138,739,883.63
+  TVL $441,203,568  (open-ended vault)
+
+  ✓  No alerts — HOLD
+
+────────────────────────────────────────────────────────────────────────────
+{
+  "schema": "pf-sentinel-run-v2",
+  "produced_at": "2026-03-24T10:13:37.449895+00:00",
+  "overall_severity": "WARNING",
+  "positions_monitored": 4,
+  "alerts_total": 1,
+  "total_position_usd": 19908.0,
+  "positions": [
+    {
+      "source": "Pendle",
+      "pool_name": "USD AI sUSDai Oct-2026",
+      "protocol": "USD.AI",
+      "chain_id": 42161,
+      "is_stale": false,
+      "position_usd": 13900.0,
+      "apy_current": 8.025169502079954,
+      "tvl_usd": 50579692.259095564,
+      "extra": {
+        "lp_apy": 8.0252,
+        "my_apy_structural": 6.0838,
+        "pendle_fixed_apy": 7.0011,
+        "underlying_apy": 5.8223,
+        "underlying_display": 5.0208,
+        "pt_display": 0.9637,
+        "pendle_emission_apy": 1.9413,
+        "swap_fee_apy": 0.0993,
+        "max_boosted_apy": 10.9372,
+        "pt_roi_period": 3.8655,
+        "pt_frac": 0.1377,
+        "sy_frac": 0.8623,
+        "tvl_usd_estimated": 50579692.0,
+        "tvl_usd_conservative": 46533317.0,
+        "amm_liquidity_usd": 20602333.0,
+        "fixed_apy_floor_breached": false,
+        "lp_over_fixed_premium": 1.024,
+        "pendle_emission_drift_pct": -49.31,
+        "underlying_apy_drift_pct": 2.87,
+        "lp_apy_change_24h": -4.6962,
+        "pendle_change_24h": -9.8878,
+        "underlying_change_24h": -2.0941,
+        "tvl_change_24h_pct": 20.1872,
+        "total_pt": 2946341.1274024216,
+        "total_sy": 16522434.184934676,
+        "total_lp": 8596302.494943095,
+        "protocol": "USD.AI",
+        "chain_id": 42161,
+        "market_address": "0xcbf629c8d396b1261f81f55175afa010e94787d8",
+        "api_endpoint": "https://api-v2.pendle.finance/core/v1/42161/markets/0xcbf629c8d396b1261f81f55175afa010e94787d8",
+        "data_updated": "2026-03-24T10:12:00.000Z",
+        "is_fixture": false,
+        "pendle_trailing_est": 0.0
+      },
+      "alerts_fired": [
+        "PENDLE_EMISSION_DRIFT"
+      ],
+      "alert_payloads": [
+        {
+          "signal_id": "d40d3690-903e-4201-a27d-7178a8eda161",
+          "schema_version": "pf-signal-v1",
+          "signal_type": "PENDLE_EMISSION_DRIFT",
+          "severity": "WARNING",
+          "protocol": "Pendle",
+          "pool_id": "0xcbf629c8d396b1261f81f55175afa010e94787d8",
+          "pool_name": "USD AI sUSDai Oct-2026",
+          "metric_name": "pendle_emission_apy_drift_pct",
+          "current_value": 1.9413,
+          "threshold_value": 3.83,
+          "baseline_value": 3.83,
+          "drift_pct": -49.31,
+          "position_usd": 13900.0,
+          "maturity_iso": "2026-10-15T00:00:00+00:00",
+          "days_to_maturity": 204.57387210896988,
+          "timestamp": "2026-03-24T10:13:37.449789+00:00",
+          "recommended_action": "PENDLE emissions 49.3% below baseline (3.83%). Current: 1.9413%. Monitor LP APY vs Fixed APY \u2014 if LP < Fixed, initiate exit.",
+          "is_stale_data": false,
+          "metadata": {
+            "pendle_emission_apy": 1.9413,
+            "baseline": 3.83,
+            "drift_pct": -49.31,
+            "protocol": "USD.AI"
+          }
+        }
+      ],
+      "maturity": {
+        "date": "2026-10-15",
+        "days_to_maturity": 204.6
+      }
+    },
+    {
+      "source": "Pendle",
+      "pool_name": "re.xyz reUSD Jun-2026",
+      "protocol": "re.xyz",
+      "chain_id": 1,
+      "is_stale": false,
+      "position_usd": 2005.0,
+      "apy_current": 11.47252718146098,
+      "tvl_usd": 76578231.88754018,
+      "extra": {
+        "lp_apy": 11.4725,
+        "my_apy_structural": 6.8224,
+        "pendle_fixed_apy": 8.2428,
+        "underlying_apy": 6.2594,
+        "underlying_display": 5.1942,
+        "pt_display": 1.4028,
+        "pendle_emission_apy": 4.6501,
+        "swap_fee_apy": 0.2254,
+        "max_boosted_apy": 18.4477,
+        "pt_roi_period": 2.0292,
+        "pt_frac": 0.1702,
+        "sy_frac": 0.8298,
+        "tvl_usd_estimated": 76578232.0,
+        "tvl_usd_conservative": 70451973.0,
+        "amm_liquidity_usd": 8948990.0,
+        "fixed_apy_floor_breached": false,
+        "lp_over_fixed_premium": 3.2297,
+        "pendle_emission_drift_pct": 1.53,
+        "underlying_apy_drift_pct": -0.01,
+        "lp_apy_change_24h": -0.2437,
+        "pendle_change_24h": 1.0711,
+        "underlying_change_24h": 0.0658,
+        "tvl_change_24h_pct": 6.9752,
+        "total_pt": 1555248.116882,
+        "total_sy": 6958089.5667430265,
+        "total_lp": 4.398487397361593,
+        "protocol": "re.xyz",
+        "chain_id": 1,
+        "market_address": "0xf5929a1c332ceab7918a4593a43db2b9ac20095f",
+        "api_endpoint": "https://api-v2.pendle.finance/core/v1/1/markets/0xf5929a1c332ceab7918a4593a43db2b9ac20095f",
+        "data_updated": "2026-03-24T10:12:00.000Z",
+        "is_fixture": false,
+        "pendle_trailing_est": 1.76
+      },
+      "alerts_fired": [],
+      "alert_payloads": [],
+      "maturity": {
+        "date": "2026-06-25",
+        "days_to_maturity": 92.6
+      }
+    },
+    {
+      "source": "Morpho",
+      "pool_name": "Steakhouse Reservoir USDC",
+      "protocol": "Steakhouse Financial",
+      "chain_id": 1,
+      "is_stale": false,
+      "position_usd": 2000.0,
+      "apy_current": 5.7574317192742015,
+      "tvl_usd": 105964844.77190264,
+      "extra": {
+        "net_apy": 5.7574,
+        "base_apy": 3.2879,
+        "reward_apy_total": 3.1156,
+        "rewards": {
+          "DAM": 2.2719,
+          "MORPHO": 0.8437
+        },
+        "fee_pct": 0,
+        "weekly_avg_apy": 3.078,
+        "monthly_avg_apy": 3.078,
+        "qtly_avg_apy": 3.078,
+        "tvl_usd": 105964845.0,
+        "tvl_conservative": 97487657.0,
+        "net_apy_drift_pct": 1.72,
+        "base_apy_drift_pct": 0.24,
+        "allocations": [
+          {
+            "collateral": "wsrUSD",
+            "supply_usd": 105964844.77190264
+          },
+          {
+            "collateral": "idle",
+            "supply_usd": 0
+          },
+          {
+            "collateral": "srUSD",
+            "supply_usd": 0
+          },
+          {
+            "collateral": "wsrUSD",
+            "supply_usd": 0
+          }
+        ],
+        "vault_address": "0xbeEF346d7099865208Ff331e4f648f4154DDAa05",
+        "chain_id": 1,
+        "pendle_trailing_est": 0.0,
+        "protocol": "Steakhouse Financial",
+        "graphql_endpoint": "https://app.morpho.org/api/graphql",
+        "is_fixture": false
+      },
+      "alerts_fired": [],
+      "alert_payloads": [],
+      "maturity": {
+        "date": null,
+        "days_to_maturity": null
+      }
+    },
+    {
+      "source": "HLP",
+      "pool_name": "Hyperliquidity Provider (HLP)",
+      "protocol": "Hyperliquid",
+      "chain_id": null,
+      "is_stale": false,
+      "position_usd": 2003.0,
+      "apy_current": 1.559733748300937,
+      "tvl_usd": 441203567.805743,
+      "extra": {
+        "apr_pct": 1.5597,
+        "apr_drift_pct": 0.63,
+        "pnl_24h": 11356.82,
+        "pnl_7d": 163837.09,
+        "pnl_30d": 422385.81,
+        "pnl_all_time": 138739883.63,
+        "tvl_usd": 441203568.0,
+        "is_closed": false,
+        "vault_address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+        "protocol": "Hyperliquid",
+        "api_endpoint": "https://api-ui.hyperliquid.xyz/info",
+        "is_fixture": false
+      },
+      "alerts_fired": [],
+      "alert_payloads": [],
+      "maturity": {
+        "date": null,
+        "days_to_maturity": null
+      }
+    }
+  ]
+}
+============================================================================
